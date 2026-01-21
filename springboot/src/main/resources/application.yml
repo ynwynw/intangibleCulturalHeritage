@@ -1,0 +1,147 @@
+spring:
+  application:
+    name: springboot
+
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/heritage?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+
+  # 安全配置
+  security:
+    user:
+      name: admin
+      password: admin
+  main:
+    allow-bean-definition-overriding: true
+  # 邮件配置
+  mail:
+    host: smtp.qq.com
+    username: 931708230@qq.com
+    password:
+    default-encoding: utf-8
+    port: 587
+    properties:
+      mail:
+        debug: true
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+            protocols: TLSv1.2
+          socketFactory:
+            class: javax.net.ssl.SSLSocketFactory
+            port: 465
+  # redis 配置
+  data:
+    redis:
+      # 地址
+      host: 127.0.0.1
+      # 端口（补充port配置，原配置可能漏写）
+      port: 6379
+      # 密码（无密码可注释）
+      password:
+      # 数据库索引
+      database: 0
+      # 连接超时时间
+      timeout: 3000ms
+      # Lettuce连接池配置
+      lettuce:
+        pool:
+          # 连接池中的最小空闲连接
+          min-idle: 0
+          # 连接池中的最大空闲连接
+          max-idle: 8
+          # 连接池的最大数据库连接数
+          max-active: 8
+          # 连接池最大阻塞等待时间（使用负值表示没有限制）
+          max-wait: -1ms
+  # Web配置
+  mvc:
+    static-path-pattern: /** # 允许根路径访问静态资源
+  web:
+    resources:
+      static-locations: classpath:/static/, file:./files/ # 添加files目录
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+  # JSON配置
+  jackson:
+    default-property-inclusion: non_empty
+  #注意事项这里需要配置自己的apikey，访问硅基流动官网注册：https://siliconflow.cn/
+  # Spring AI配置
+  ai:
+    openai:
+      api-key: your-api-key
+      base-url: https://api.siliconflow.cn
+      chat:
+        options:
+          model: deepseek-ai/DeepSeek-V3
+          temperature: 0.7
+        completions-path: /v1/chat/completions
+tongyi:
+  qianwen:
+    api-key: # 核心：灵积平台获取的API Key
+    api-url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+    model: qwen-turbo # 模型版本（qwen-turbo/qwen-plus/qwen-max等）
+    session:
+      expire-minutes: 60 # 会话超时时间（分钟）
+      max-tokens: 8000 # 单会话最大Token数（qwen-turbo默认8k）
+# 服务器配置
+server:
+  port: 8889
+  servlet:
+    context-path: /
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath:/mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# SpringDoc配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    enabled: true
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  enable-spring-security: false
+  paths-to-match: /**
+  packages-to-scan: org.example.springboot
+
+# Knife4j配置
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+  basic:
+    enable: true
+    username: admin
+    password: admin
+
+# JWT配置
+jwt:
+  secret: MySecretKeyForJWT2025!@#$%^&*()_+SecureKeyHere
+  expiration: 86400000 # 24小时（毫秒）
+  refresh-expiration: 604800000 # 7天（毫秒）
+  header: Authorization # token头部名称
+  token-prefix: 'Bearer ' # token前缀
+
+# 文件管理配置
+file:
+  upload:
+    path: ./files
+    maxSize: 524288000 # 500MB (500 * 1024 * 1024)
+
